@@ -1,1 +1,268 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievin' — Become Your Best</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090a0c;
+  --panel:#111317;
+  --panel2:#171a20;
+  --border:#252932;
+  --white:#f5f5f5;
+  --muted:#858b96;
+  --accent:#c4c8d0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d0f12;border-right:1px solid var(--border);padding:28px 18px;display:flex;flex-direction:column;flex-shrink:0}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1.5px;padding:5px 12px 38px}
+.logo span{color:#9299a5}
+.nav-label{font-size:10px;color:#626975;font-weight:700;letter-spacing:2px;padding:0 12px;margin-bottom:12px}
+.nav button{width:100%;border:0;background:transparent;color:#969ca6;text-align:left;padding:13px 14px;border-radius:9px;margin:3px 0;font-size:13px}
+.nav button.active,.nav button:hover{background:#1b1e24;color:white}
+.nav button span{margin-right:12px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding:20px 12px 0;color:#777e88;font-size:12px}
+.main{flex:1;min-width:0;padding:38px 5%;max-width:1500px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.eyebrow{color:#858b96;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:32px;letter-spacing:-1.5px;margin:9px 0}
+.subtitle{color:var(--muted);font-size:13px}
+.date{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:11px 15px;border-radius:9px}
+.section{display:none}
+.section.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:28px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:21px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:30px;font-weight:700;margin:13px 0 5px;letter-spacing:-1px}
+.stat-note{font-size:11px;color:#8f96a1}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.card-heading h2{font-size:15px;margin:0}
+.small{font-size:11px;color:var(--muted)}
+.progress-track{height:6px;background:#292d35;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;background:#d0d3da;border-radius:20px;transition:width .3s}
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #242830}
+.item:last-child{border:0}
+.check{width:19px;height:19px;border:1px solid #626a76;border-radius:6px;background:transparent;color:#101114;flex-shrink:0}
+.check.done{background:#d4d7dd;border-color:#d4d7dd}
+.item-info{flex:1;min-width:0}
+.item-title{font-size:13px}
+.item-title.done-text{text-decoration:line-through;color:#747b85}
+.item-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.add-row{display:flex;gap:8px;margin-top:15px}
+.add-row input{min-width:0;flex:1;background:#0b0d10;border:1px solid var(--border);border-radius:8px;padding:12px;color:white;outline:none;font-size:12px}
+.add-row input:focus{border-color:#777f8c}
+.add-btn{background:#e0e2e7;color:#111318;border:0;border-radius:8px;padding:0 16px;font-weight:700;font-size:12px}
+.empty{font-size:12px;color:#737b87;padding:12px 0}
+.wide{margin-top:16px}
+.progress-number{font-size:35px;font-weight:700;margin:5px 0}
+.page-title{font-size:25px;letter-spacing:-1px;margin:0 0 8px}
+.page-intro{font-size:13px;color:var(--muted);margin-bottom:26px}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.profile-box{text-align:center;padding:35px}
+.avatar{width:65px;height:65px;background:#252932;border-radius:50%;display:grid;place-items:center;font-size:24px;margin:0 auto 16px}
+footer{text-align:center;color:#535a65;font-size:10px;padding:35px 0 10px}
+@media(max-width:760px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:15px;display:block;border-right:0;border-bottom:1px solid var(--border)}
+ .logo{padding:4px 8px 15px}
+ .nav{display:flex;overflow-x:auto;gap:4px}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .main{padding:25px 17px}
+ .topbar{margin-bottom:25px}
+ h1{font-size:25px}
+ .date{display:none}
+ .stats{gap:8px}
+ .card{padding:15px}
+ .stat-value{font-size:23px}
+ .content-grid,.analytics-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">ACHIEVIN<span>'</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span>◈</span>Overview</button>
+    <button data-page="goals"><span>◎</span>Goals</button>
+    <button data-page="habits"><span>◷</span>Habits</button>
+    <button data-page="analytics"><span>▥</span>Analytics</button>
+    <button data-page="profile"><span>◉</span>Profile</button>
+  </nav>
+  <div class="sidebar-bottom">BUILD YOUR FUTURE.<br>ONE DAY AT A TIME.</div>
+</aside>
+
+<main class="main">
+<section id="dashboard" class="section active">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">YOUR PERSONAL WORKSPACE</div>
+      <h1>Make today count.</h1>
+      <div class="subtitle">Small actions. Meaningful progress. A better future.</div>
+    </div>
+    <div class="date" id="today"></div>
+  </div>
+  <div class="stats">
+    <div class="card"><div class="stat-label">GOALS COMPLETED</div><div class="stat-value" id="goal-stat">0</div><div class="stat-note">Keep moving forward</div></div>
+    <div class="card"><div class="stat-label">HABITS COMPLETED TODAY</div><div class="stat-value" id="habit-stat">0</div><div class="stat-note">Consistency is everything</div></div>
+    <div class="card"><div class="stat-label">DAILY PROGRESS</div><div class="stat-value" id="progress-stat">0%</div><div class="stat-note">Your daily performance</div></div>
+  </div>
+  <div class="content-grid">
+    <div class="card">
+      <div class="card-heading"><h2>Today's habits</h2><span class="small" id="habit-count">0 habits</span></div>
+      <div id="dashboard-habits"></div>
+      <div class="add-row"><input id="quick-habit" placeholder="Add a new habit..."><button class="add-btn" onclick="addHabit('quick-habit')">Add</button></div>
+    </div>
+    <div class="card">
+      <div class="card-heading"><h2>Your goals</h2><span class="small">YOUR FUTURE</span></div>
+      <div id="dashboard-goals"></div>
+      <div class="add-row"><input id="quick-goal" placeholder="Add a new goal..."><button class="add-btn" onclick="addGoal('quick-goal')">Add</button></div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="card-heading"><h2>Your daily consistency</h2><span class="small">TODAY</span></div>
+    <div class="progress-number" id="big-progress">0%</div>
+    <div class="subtitle">Every completed habit is a step forward.</div>
+    <div class="progress-track"><div class="progress-fill" id="main-progress" style="width:0%"></div></div>
+  </div>
+</section>
+
+<section id="goals" class="section">
+  <h2 class="page-title">Your goals.</h2>
+  <p class="page-intro">Give your ambitions a direction. Then make them happen.</p>
+  <div class="card">
+    <div class="card-heading"><h2>All goals</h2><span class="small" id="goals-count">0 goals</span></div>
+    <div id="all-goals"></div>
+    <div class="add-row"><input id="new-goal" placeholder="What do you want to achieve?"><button class="add-btn" onclick="addGoal('new-goal')">Create goal</button></div>
+  </div>
+</section>
+
+<section id="habits" class="section">
+  <h2 class="page-title">Build consistency.</h2>
+  <p class="page-intro">Your habits shape your days. Your days shape your future.</p>
+  <div class="card">
+    <div class="card-heading"><h2>Your daily habits</h2><span class="small" id="habits-count">0 habits</span></div>
+    <div id="all-habits"></div>
+    <div class="add-row"><input id="new-habit" placeholder="What habit do you want to build?"><button class="add-btn" onclick="addHabit('new-habit')">Create habit</button></div>
+  </div>
+</section>
+
+<section id="analytics" class="section">
+  <h2 class="page-title">Your progress.</h2>
+  <p class="page-intro">A clear view of the work you're putting in.</p>
+  <div class="analytics-grid">
+    <div class="card"><div class="stat-label">TOTAL GOALS</div><div class="stat-value" id="analytics-goals">0</div></div>
+    <div class="card"><div class="stat-label">COMPLETED GOALS</div><div class="stat-value" id="analytics-done">0</div></div>
+    <div class="card"><div class="stat-label">TOTAL HABITS</div><div class="stat-value" id="analytics-habits">0</div></div>
+    <div class="card"><div class="stat-label">HABITS COMPLETED TODAY</div><div class="stat-value" id="analytics-today">0</div></div>
+  </div>
+  <div class="card wide"><h2 style="font-size:15px">Your next step</h2><p class="subtitle">Keep setting goals, building habits, and showing up consistently. Progress starts with action.</p></div>
+</section>
+
+<section id="profile" class="section">
+  <h2 class="page-title">Your space.</h2>
+  <p class="page-intro">A little about the person behind the progress.</p>
+  <div class="card profile-box">
+    <div class="avatar">A</div>
+    <h2 id="profile-name">Achiever</h2>
+    <p class="subtitle">Every journey starts somewhere.</p>
+    <div class="add-row" style="max-width:350px;margin:20px auto">
+      <input id="name-input" placeholder="Enter your name">
+      <button class="add-btn" onclick="saveName()">Save</button>
+    </div>
+  </div>
+</section>
+<footer>ACHIEVIN' © 2026 — BECOME WHO YOU'RE CAPABLE OF BEING.</footer>
+</main>
+</div>
+<script>
+const load=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
+let goals=load('achievin-goals',[]);
+let habits=load('achievin-habits',[]);
+let name=localStorage.getItem('achievin-name')||'Achiever';
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const save=()=>{
+ localStorage.setItem('achievin-goals',JSON.stringify(goals));
+ localStorage.setItem('achievin-habits',JSON.stringify(habits));
+};
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric',year:'numeric'});
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addGoal(id){
+ const input=document.getElementById(id), value=input.value.trim();
+ if(!value)return;
+ goals.push({id:Date.now()+Math.random(),text:value,done:false});
+ input.value='';save();render();
+}
+function addHabit(id){
+ const input=document.getElementById(id),value=input.value.trim();
+ if(!value)return;
+ habits.push({id:Date.now()+Math.random(),text:value,days:{}});
+ input.value='';save();render();
+}
+function toggleGoal(id){
+ const g=goals.find(x=>x.id==id);if(g)g.done=!g.done;
+ save();render();
+}
+function toggleHabit(id){
+ const h=habits.find(x=>x.id==id);if(!h)return;
+ const key=todayKey();h.days[key]=!h.days[key];
+ save();render();
+}
+function deleteGoal(id){goals=goals.filter(x=>x.id!=id);save();render();}
+function deleteHabit(id){habits=habits.filter(x=>x.id!=id);save();render();}
+function goalHTML(g){
+ return `<div class="item"><button class="check ${g.done?'done':''}" onclick="toggleGoal('${g.id}')">${g.done?'✓':''}</button><div class="item-info"><div class="item-title ${g.done?'done-text':''}">${escapeHTML(g.text)}</div><div class="item-sub">${g.done?'COMPLETED':'IN PROGRESS'}</div></div><button onclick="deleteGoal('${g.id}')" style="background:none;border:0;color:#69717d">×</button></div>`;
+}
+function habitHTML(h){
+ const done=!!h.days[todayKey()];
+ return `<div class="item"><button class="check ${done?'done':''}" onclick="toggleHabit('${h.id}')">${done?'✓':''}</button><div class="item-info"><div class="item-title ${done?'done-text':''}">${escapeHTML(h.text)}</div><div class="item-sub">${done?'COMPLETED TODAY':'DAILY HABIT'}</div></div><button onclick="deleteHabit('${h.id}')" style="background:none;border:0;color:#69717d">×</button></div>`;
+}
+function render(){
+ const completed=habits.filter(h=>h.days[todayKey()]).length;
+ const pct=habits.length?Math.round(completed/habits.length*100):0;
+ document.getElementById('goal-stat').textContent=goals.filter(g=>g.done).length;
+ document.getElementById('habit-stat').textContent=completed;
+ document.getElementById('progress-stat').textContent=pct+'%';
+ document.getElementById('big-progress').textContent=pct+'%';
+ document.getElementById('main-progress').style.width=pct+'%';
+ document.getElementById('habit-count').textContent=habits.length+' habits';
+ document.getElementById('goals-count').textContent=goals.length+' goals';
+ document.getElementById('habits-count').textContent=habits.length+' habits';
+ document.getElementById('dashboard-habits').innerHTML=habits.length?habits.map(habitHTML).join(''):'<div class="empty">No habits yet. Add your first one above.</div>';
+ document.getElementById('dashboard-goals').innerHTML=goals.length?goals.slice(0,5).map(goalHTML).join(''):'<div class="empty">No goals yet. Set your first goal above.</div>';
+ document.getElementById('all-habits').innerHTML=habits.length?habits.map(habitHTML).join(''):'<div class="empty">Create a habit to get started.</div>';
+ document.getElementById('all-goals').innerHTML=goals.length?goals.map(goalHTML).join(''):'<div class="empty">Create your first goal to get started.</div>';
+ document.getElementById('analytics-goals').textContent=goals.length;
+ document.getElementById('analytics-done').textContent=goals.filter(g=>g.done).length;
+ document.getElementById('analytics-habits').textContent=habits.length;
+ document.getElementById('analytics-today').textContent=completed;
+ document.getElementById('profile-name').textContent=name;
+}
+function saveName(){
+ const v=document.getElementById('name-input').value.trim();
+ if(!v)return;name=v;localStorage.setItem('achievin-name',name);render();
+}
+document.querySelectorAll('.nav button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.page).classList.add('active');
+ });
+});
+render();
+</script>
+</body>
+</html>
+
